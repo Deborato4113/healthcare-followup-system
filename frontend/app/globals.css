@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f5f7f5;
+  --ink: #10201c;
+  --ink-soft: #3c4a45;
+  --muted: #8a9a94;
+  --line: #e2e8e5;
+  --card: #ffffff;
+  --teal: #2f6f62;
+  --teal-deep: #1f4d43;
+  --clay: #c1622d;
+  --clay-soft: #f4e3d8;
+  --amber: #b8892b;
+  --amber-soft: #f7ecd6;
+  --sage-soft: #e4ede9;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-card: var(--card);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-clay: var(--clay);
+  --color-clay-soft: var(--clay-soft);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-sage-soft: var(--sage-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Signature element: a thin pulse rule under section headers */
+.pulse-rule {
+  height: 2px;
+  width: 44px;
+  background: linear-gradient(90deg, var(--teal) 0%, var(--teal) 60%, transparent 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.pulse-rule::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
+  animation: pulse-sweep 2.8s ease-in-out infinite;
+}
+
+@keyframes pulse-sweep {
+  0% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+  100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse-rule::after {
+    animation: none;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--sage-soft);
+}
