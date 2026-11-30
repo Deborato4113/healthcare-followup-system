@@ -3,3 +3,6 @@ node_modules/
 .env.local
 .next/
 *.log
+backups/
+*.hfbk
+*.hfbk.partial

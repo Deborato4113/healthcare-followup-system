@@ -39,6 +39,56 @@
   --font-mono: var(--font-mono);
 }
 
+/* ---- Dark theme --------------------------------------------------------------------------
+   Chosen from the menu (Light / Dark / Match device). The colours are the same variables, so every page
+   follows. A few utility colours that mean "solid button" or "white field" need their own dark values. */
+:root[data-theme="dark"] {
+  --paper: #0e1512;
+  --ink: #e8f0ec;
+  --ink-soft: #b5c4bc;
+  --muted: #8a9b93;
+  --line: #26332d;
+  --card: #151f1b;
+  --teal: #5cc2ab;
+  --teal-deep: #8ad4c2;
+  --clay: #e8955f;
+  --clay-soft: #3a2418;
+  --amber: #e3b657;
+  --amber-soft: #33280f;
+  --sage-soft: #1d2e28;
+}
+:root[data-theme="dark"] .bg-white { background-color: var(--card); }
+:root[data-theme="dark"] .bg-teal { background-color: #2a7a6a; }
+:root[data-theme="dark"] .hover\:bg-teal-deep:hover { background-color: #226356; }
+:root[data-theme="dark"] .bg-clay { background-color: #b5551d; }
+:root[data-theme="dark"] .bg-ink { background-color: #2c3d36; }
+:root[data-theme="dark"] .border-ink { border-color: #4a5f56; }
+:root[data-theme="dark"] .bg-ink\/40 { background-color: rgb(0 0 0 / 0.6); }
+:root[data-theme="dark"] input,
+:root[data-theme="dark"] select,
+:root[data-theme="dark"] textarea { color: var(--ink); }
+:root[data-theme="dark"] ::placeholder { color: var(--muted); }
+/* Toasts: strong contrast in both themes */
+.toast-info { background: #10201c; color: #fff; }
+.toast-error { background: #a9501f; color: #fff; }
+:root[data-theme="dark"] .toast-info { background: #e8f0ec; color: #10201c; }
+:root[data-theme="dark"] .toast-error { background: #e8955f; color: #1a0f08; }
+@media (prefers-reduced-motion: no-preference) {
+  .toast { animation: toast-in 160ms ease-out; }
+}
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* A QR code must stay black on white to be scannable */
+.qr-box { background: #fff !important; }
+
+/* Printing always uses the light colours */
+@media print {
+  :root[data-theme="dark"] {
+    --paper: #f5f7f5; --ink: #10201c; --ink-soft: #3c4a45; --muted: #8a9a94; --line: #e2e8e5; --card: #ffffff;
+    --teal: #2f6f62; --teal-deep: #1f4d43; --clay: #c1622d; --clay-soft: #f4e3d8; --amber: #b8892b; --amber-soft: #f7ecd6; --sage-soft: #e4ede9;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -95,3 +145,88 @@ body {
 ::selection {
   background: var(--sage-soft);
 }
+
+/* Printing (prescriptions): hide app chrome, use plain black on white */
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+}
+
+/* ---- Small screens ----------------------------------------------------------------------
+   The pages were designed for a desktop width with fixed column counts. On a phone, collapse the
+   wide grids, tighten the side padding and let tables scroll sideways instead of overflowing. */
+@media (max-width: 767px) {
+  main .px-10 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  /* .keep-cols opts a grid out (small tiles that fit side by side on a phone) */
+  main .grid-cols-2:not(.keep-cols),
+  main .grid-cols-3:not(.keep-cols) {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+  main .grid-cols-4:not(.keep-cols) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  main .col-span-2 {
+    grid-column: span 1 / span 1;
+  }
+  main table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+}
+
+/* Bigger tap targets on touch screens: small outlined buttons were hard to hit with a thumb */
+@media (max-width: 767px) {
+  main button[class*="border"],
+  main a[class*="border"] {
+    min-height: 2.25rem;
+  }
+  main input,
+  main select,
+  main textarea {
+    font-size: 16px; /* stops iPhones zooming in when a field is focused */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin { animation: none; }
+}
+
+
+/* ---- Front page (components/Landing.js) ---------------------------------------------- */
+.landing-glow {
+  position: absolute;
+  inset: -12% -8% -14% -6%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--teal) 22%, transparent), transparent 72%);
+  filter: blur(8px);
+  pointer-events: none;
+}
+.landing-band { background: #1f4d43; color: #f2f7f4; }
+.landing-band-btn { background: #f2f7f4; color: #1f4d43; transition: background-color 150ms; }
+.landing-band-btn:hover { background: #ffffff; }
+.landing-band-ghost { border: 1px solid rgb(242 247 244 / 0.45); color: #f2f7f4; transition: background-color 150ms; }
+.landing-band-ghost:hover { background: rgb(255 255 255 / 0.08); }
+:root[data-theme="dark"] .landing-band { background: #17332c; }
+.landing-beat path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .landing-rise { animation: landing-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  .landing-rise-2 { animation-delay: 160ms; }
+  .landing-beat path { animation: landing-draw 1.6s 300ms ease-out both; }
+  .landing-float { animation: landing-float 6s 1s ease-in-out infinite; }
+}
+@keyframes landing-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes landing-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes landing-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+/* Demo bar (components/DemoBanner.js) */
+.demo-banner { background: #f4e3c3; color: #4a3410; border-bottom: 1px solid #e3cc9d; }
+:root[data-theme="dark"] .demo-banner { background: #3a2f17; color: #f1dfb8; border-bottom-color: #5b4a24; }

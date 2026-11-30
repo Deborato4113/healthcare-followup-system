@@ -1,0 +1,59 @@
+# Runs the whole system: MongoDB, the API and the dashboard.
+#
+#   1. Put your settings in backend/.env (copy backend/.env.example). MONGODB_URI there is ignored:
+#      the API uses the database below.
+#   2. docker compose up -d --build
+#   3. Open http://localhost:3000
+#
+# Data lives in the "mongo-data" volume and encrypted backups (when BACKUP_KEY is set) in "backups",
+# so both survive "docker compose down". Only "docker compose down -v" deletes them.
+#
+# For a real server, put HTTPS in front (e.g. Caddy or Nginx) and change the two addresses below
+# (NEXT_PUBLIC_API_BASE_URL, CORS_ORIGIN, FRONTEND_URL) to your domain.
+
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    # Not published to the host: only the API can reach it
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      MONGODB_URI: mongodb://mongo:27017/healthcare-followup
+      NODE_ENV: production
+      PORT: "5000"
+      CORS_ORIGIN: http://localhost:3000
+      FRONTEND_URL: http://localhost:3000
+      BACKUP_DIR: /app/backups
+    volumes:
+      - backups:/app/backups
+    depends_on:
+      mongo:
+        condition: service_healthy
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: http://localhost:5000/api
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+
+volumes:
+  mongo-data:
+  backups:

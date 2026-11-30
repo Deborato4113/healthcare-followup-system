@@ -1,6 +1,6 @@
 export default function PageHeader({ eyebrow, title, description, action }) {
   return (
-    <div className="px-10 pt-10 pb-6 border-b border-line flex items-start justify-between gap-6">
+    <div className="px-4 md:px-10 pt-6 md:pt-10 pb-6 border-b border-line flex flex-col gap-4 md:flex-row md:items-start md:justify-between md:gap-6">
       <div>
         {eyebrow && (
           <p className="font-mono text-[11px] text-teal tracking-wide mb-2">{eyebrow}</p>
