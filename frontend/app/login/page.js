@@ -22,7 +22,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [signupOpen, setSignupOpen] = useState(false);
   const [needsSetup, setNeedsSetup] = useState(false);
-  const [demo, setDemo] = useState(false);
+  const [demo, setDemo] = useState(() => !/localhost|127\.0\.0\.1/.test(process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost"));
 
   // Already signed in? Go to the dashboard.
   useEffect(() => {

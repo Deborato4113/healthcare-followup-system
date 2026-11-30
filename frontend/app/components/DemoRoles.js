@@ -50,7 +50,7 @@ export default function DemoRoles({ compact = false }) {
       </div>
       {busy && (
         <p role="status" className="text-[13px] text-muted mt-4">
-          Getting the demo ready. The first visit can take up to half a minute while the server wakes up.
+          Getting the demo ready. The first visit can take up to a minute while the server wakes up. Please keep this page open.
         </p>
       )}
       {error && <ErrorNote className="mt-4" onRetry={() => setError("")}>{error}</ErrorNote>}

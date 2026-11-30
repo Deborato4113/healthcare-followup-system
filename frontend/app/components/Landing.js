@@ -135,7 +135,8 @@ export default function Landing() {
   // "Set up your clinic" is only offered when the server allows new clinics (first run, or sign-up opened)
   const [canSetUp, setCanSetUp] = useState(false);
   // A demo site also offers "Try the live demo": one click into a clinic full of sample data
-  const [demo, setDemo] = useState(false);
+  // Shown straight away on a hosted site (the server may be asleep and slow to answer); hidden if the server says demo is off
+  const [demo, setDemo] = useState(() => !/localhost|127\.0\.0\.1/.test(process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost"));
   useEffect(() => {
     let live = true;
     api
