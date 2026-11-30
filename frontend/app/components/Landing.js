@@ -156,7 +156,7 @@ export default function Landing() {
       {/* ---- Top bar */}
       <header className="max-w-6xl mx-auto px-5 md:px-8 py-5 flex items-center justify-between gap-4">
         <Link href="/" className="flex flex-col">
-          <span className="font-display text-[24px] leading-none text-ink">Follow-up</span>
+          <span className="font-display text-[24px] leading-none text-ink">PulseSync</span>
           <span className="pulse-rule mt-2" />
         </Link>
         <nav aria-label="Front page" className="hidden md:flex items-center gap-7 text-[14px] text-ink-soft">
@@ -178,14 +178,14 @@ export default function Landing() {
         <section className="max-w-6xl mx-auto px-5 md:px-8 pt-10 md:pt-16 pb-24 md:pb-28 grid md:grid-cols-[1.05fr_0.95fr] gap-14 md:gap-12 items-center">
           <div className="landing-rise">
             <p className="font-mono text-[11px] text-teal tracking-[0.14em] mb-5">APPOINTMENTS · REMINDERS · FOLLOW-UPS</p>
-            <h1 className="font-display text-[40px] sm:text-[52px] md:text-[60px] leading-[1.04] tracking-[-0.01em] text-ink">
-              Fewer empty chairs.
+            <h1 className="font-display text-[36px] sm:text-[46px] md:text-[54px] leading-[1.06] tracking-[-0.01em] text-ink">
+              Behind Every Patient, a Promise.
               <br />
-              <span className="italic text-teal-deep">More patients who come back.</span>
+              <span className="italic text-teal-deep">Through Every Journey, a Commitment to Care.</span>
             </h1>
             <Heartbeat />
             <p className="text-[16px] md:text-[17px] leading-relaxed text-ink-soft max-w-xl mt-2">
-              Follow-up reminds patients before every visit, tracks the check-ups their doctor asked for, and gives your front desk the whole day
+              PulseSync reminds patients before every visit, tracks the check-ups their doctor asked for, and gives your front desk the whole day
               on one screen, so less slips through.
             </p>
             <div className="flex flex-wrap items-center gap-3 mt-8">
@@ -326,7 +326,7 @@ export default function Landing() {
 
       <footer className="max-w-6xl mx-auto px-5 md:px-8 py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[13px] text-muted">
         <p>
-          <span className="font-display text-[16px] text-ink">Follow-up</span> · clinic dashboard
+          <span className="font-display text-[16px] text-ink">PulseSync</span> · clinic dashboard
         </p>
         <div className="flex gap-5">
           <Link href="/login" className="hover:text-ink">Staff sign in</Link>

@@ -45,7 +45,7 @@ export default function Sidebar() {
           {open ? "Close" : "Menu"}
           {unread > 0 && !open && <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-clay" aria-hidden="true" />}
         </button>
-        <p className="font-display text-[18px] text-ink truncate flex-1">{user?.clinic?.name || "Follow-up"}</p>
+        <p className="font-display text-[18px] text-ink truncate flex-1">{user?.clinic?.name || "PulseSync"}</p>
         <ThemeButton />
         {user && (
           <button type="button" onClick={openSearch} aria-label="Search patients and pages" className="text-ink border border-line rounded-md px-3 py-1.5 text-sm">
@@ -60,7 +60,7 @@ export default function Sidebar() {
       >
         <div className="px-6 pt-8 pb-4 hidden md:block">
           <div className="flex items-start justify-between gap-2">
-            <p className="font-display text-[22px] leading-none text-ink truncate">{user?.clinic?.name || "Follow-up"}</p>
+            <p className="font-display text-[22px] leading-none text-ink truncate">{user?.clinic?.name || "PulseSync"}</p>
             <ThemeButton className="-mt-2 -mr-2 shrink-0" />
           </div>
           <div className="pulse-rule mt-3 mb-1" />

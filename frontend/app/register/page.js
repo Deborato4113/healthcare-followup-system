@@ -46,7 +46,7 @@ export default function RegisterPage() {
     <div className="relative min-h-screen w-full flex items-center justify-center bg-paper px-6 py-16">
       <AuthTopBar />
       <div className="w-full max-w-md">
-        <Link href="/" className="block font-display text-[28px] text-ink text-center">Follow-up</Link>
+        <Link href="/" className="block font-display text-[28px] text-ink text-center">PulseSync</Link>
         <div className="pulse-rule mx-auto mt-3 mb-8" />
 
         <div className="bg-card border border-line rounded-xl p-8">

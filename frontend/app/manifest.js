@@ -1,8 +1,8 @@
 // Web app manifest: lets the dashboard be installed on a phone or desktop ("Add to home screen").
 export default function manifest() {
   return {
-    name: "Follow-up — Clinic Dashboard",
-    short_name: "Follow-up",
+    name: "PulseSync — Clinic Follow-up Dashboard",
+    short_name: "PulseSync",
     description: "Appointment and patient follow-up dashboard",
     start_url: "/",
     scope: "/",

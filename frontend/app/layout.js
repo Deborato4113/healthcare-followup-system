@@ -8,10 +8,10 @@ import { AuthProvider } from "./lib/auth";
 import { ThemeApplier, THEME_SCRIPT } from "./lib/theme";
 
 export const metadata = {
-  title: "Follow-up — Clinic Dashboard",
+  title: "PulseSync — Clinic Follow-up Dashboard",
   description: "Appointment and patient follow-up dashboard",
-  applicationName: "Follow-up",
-  appleWebApp: { capable: true, title: "Follow-up", statusBarStyle: "default" },
+  applicationName: "PulseSync",
+  appleWebApp: { capable: true, title: "PulseSync", statusBarStyle: "default" },
   icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
 };
 
